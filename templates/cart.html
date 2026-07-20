@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommended Courses</title>
+</head>
+<body>
+
+<h2>Welcome {{ name }}</h2>
+
+<h3>Recommended Courses</h3>
+
+{% for course in courses %}
+
+<form action="/add_to_cart" method="POST">
+    <input type="hidden" name="course" value="{{ course }}">
+    {{ course }}
+    <button type="submit">Add to Cart</button>
+</form>
+
+<br>
+
+{% endfor %}
+
+<a href="/cart">View Cart</a>
+
+</body>
+</html>
